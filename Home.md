@@ -4,7 +4,7 @@ There are several well known (and well-used) Java-based JSON libraries today.  T
 
 Java has evolved significantly since, and this is an attempt at a complete rewrite of the library using more modern features:
 
-- Modules (Java 9):  Modules were introduced in Java 9, with the benefits of improved class security (i.e., "hiding" public, internal classes not intended for instantiation). In that vein, the use of Modules supports SOLID principles.
+- Modules (Java 9):  Modules were introduced in Java 9, with the benefits of improved class security (i.e., "hiding" public, internal classes not intended for instantiation). In that vein, the use of Modules supports SOLID principles. It also allows for taking advantage of different features as _services_, so it's easy to include only the features you need: If you only need to parse and read JSON data, then you can simply reference the JsonParser module as a dependency, and it will pull in the appropriate dependencies transitively.  The JSON model is exposed as interfaces, with the underlying implementation managed in a separate module library.  So if you want to create a new implementation for a given service, you can, without breaking the API.
 
 - Lambdas (Java 8): JSON structures (and JSON parsing) use a lot of looping and recursion. Lambdas are a great way to simplify the code dramatically, and incorporate functional programming to the problem.
 
